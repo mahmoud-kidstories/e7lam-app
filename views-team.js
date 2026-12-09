@@ -77,7 +77,7 @@ function tMembers() {
     </select>
   </div>
   <div class="tbl-wrap">
-    <table>
+    <table class="t-mem">
       <thead><tr><th>العضو</th><th>رقم العضوية</th><th>اللجنة</th><th>الدور</th><th>الساعات</th><th>الحالة</th><th></th></tr></thead>
       <tbody>
       ${list.map(m => `<tr>
@@ -136,7 +136,7 @@ function tEvents() {
     <button class="btn" data-act="create-event">${icon('plus')} أضف الفعالية</button>
   </div>
   <div class="tbl-wrap">
-    <table>
+    <table class="t-ev">
       <thead><tr><th>الفعالية</th><th>التاريخ</th><th>اللجنة</th><th>المسجلين</th><th>الحضور</th><th>الحالة</th><th></th></tr></thead>
       <tbody>${S.events.slice().sort((a, b) => d(b.date) - d(a.date)).map(e => `<tr>
         <td><b>${esc(e.title)}</b><div class="tiny muted">${esc(e.type)} · ${e.hours} ساعات</div></td>
@@ -203,7 +203,7 @@ function tHours() {
     ${kpi('أعلى عضو', rows[0].h + ' س', esc(rows[0].m.name.split(' ')[0]), 'bolt')}
   </div>
   <div class="tbl-wrap">
-    <table>
+    <table class="t-hrs">
       <thead><tr><th>#</th><th>العضو</th><th>اللجنة</th><th>فعاليات</th><th>الساعات</th><th>المستوى</th><th></th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr>
         <td class="small muted">${i + 1}</td>
@@ -246,7 +246,7 @@ function tCases() {
   <div class="page-head"><h1>الحالات</h1><p>بيانات حساسة — الظهور محدود بلجنة المساعدات والرئيس والمسؤول.</p></div>
   <div class="notice mb16">${icon('shield')} البيانات هنا تجريبية بالكامل. في النسخة الحقيقية كل فتح للحالة بيتسجل، وأي عضو مش من اللجنة بيشوف الأكواد بس.</div>
   <div class="tbl-wrap">
-    <table>
+    <table class="t-cas">
       <thead><tr><th>الكود</th><th>المنطقة</th><th>الاحتياج</th><th>اللجنة</th><th>الأولوية</th><th>الحالة</th><th>آخر تحديث</th></tr></thead>
       <tbody>${S.cases.map(c => `<tr>
         <td class="small" dir="ltr"><b>${esc(c.id)}</b></td>
