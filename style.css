@@ -378,3 +378,45 @@ tr:hover td{background:#fafcfb}
 .slogan{margin-top:6px;font-size:15px;font-weight:800;color:var(--brand-2);letter-spacing:.2px}
 .slogan:before,.slogan:after{content:"✳";color:var(--accent);font-size:12px;margin:0 8px;vertical-align:middle}
 .lp-hero .slogan{font-size:17px}
+
+/* ===== لوحة الألوان متدرجة من لوجو الفريق (نجم البحر) ===== */
+:root{
+  --brand:#E5854A; --brand-2:#A85B27; --brand-3:#F6C7A6; --on-brand:#FFFFFF;
+  --brand-soft:#FDF0E6; --brand-line:#F3DAC6;
+  --accent:#9CC0CC; --accent-2:#6E8E99; --accent-soft:#EDF4F6;
+  --grad:linear-gradient(155deg,#F9D6BB 0%,#F0A470 38%,#E5854A 66%,#B96428 100%);
+  --grad-soft:linear-gradient(160deg,#FFF9F4,#FDEEDF 60%,#F8E1CC);
+  --ink:#2F3437; --ink-2:#485460; --muted:#7C858C; --line:#EFE3D9;
+  --bg:#FCFAF7; --shadow:0 8px 28px rgba(90,60,30,.07); --shadow-lg:0 18px 50px rgba(90,60,30,.13);
+  --logo:url("data:image/png;base64,NDA0OiBOb3QgRm91bmQ=")
+}
+/* اللوجو الحقيقي بدل حروف "اح" */
+.logo{background-image:var(--logo);background-size:contain;background-repeat:no-repeat;background-position:center;
+  color:transparent!important;font-size:0!important;overflow:hidden;border-radius:14px}
+/* صف الهوية: لوجو + اسم الفريق + الشعار */
+.brandhead{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:18px;
+  background:var(--grad-soft);border:1px solid var(--brand-line);margin:0 0 14px}
+.brandhead .mark{width:60px;height:60px;flex:0 0 60px;background-image:var(--logo);
+  background-size:contain;background-repeat:no-repeat;background-position:center;border-radius:14px}
+.brandhead .nm{font-size:16.5px;font-weight:900;color:var(--brand-2);line-height:1.35;margin:0}
+.brandhead .sl{font-size:13.5px;font-weight:800;color:var(--ink-2);margin:3px 0 0}
+.mark-hero{width:150px;height:150px;margin:0 auto 14px;background-image:var(--logo);
+  background-size:contain;background-repeat:no-repeat;background-position:center}
+@media(max-width:760px){.mark-hero{width:112px;height:112px}.brandhead .mark{width:52px;height:52px;flex-basis:52px}}
+/* شريط النسخة التجريبية: هادي وصغير ومش بيسيطر على الهيدر */
+.demo-bar{background:transparent!important;color:var(--muted)!important;border-bottom:1px solid var(--line);
+  padding:5px 14px!important;font-size:11px!important;font-weight:500;line-height:1.5}
+.demo-bar b{color:var(--brand-2)!important;font-weight:700}
+.demo-bar .roles{gap:5px!important;align-items:center}
+.demo-bar .roles .tiny{font-size:10px!important;color:var(--muted)}
+.demo-bar .roles button{background:#fff!important;color:var(--muted)!important;border:1px solid var(--line)!important;
+  border-radius:999px!important;padding:2px 9px!important;font-size:10.5px!important;font-weight:600!important;box-shadow:none!important}
+.demo-bar .roles button.on{background:var(--brand-soft)!important;color:var(--brand-2)!important;border-color:var(--brand-line)!important}
+/* لوحة الدخول: متدرجة من اللوجو بدل البرتقالي المسطح */
+.login-brand{background:var(--grad-soft)!important;color:var(--ink)!important;border-left:1px solid var(--brand-line)}
+.login-brand:before,.login-brand:after{display:none!important}
+.login-brand .logo{width:104px!important;height:104px!important;background-color:#fff!important;
+  box-shadow:0 10px 26px rgba(168,91,39,.16)!important;border-radius:22px!important}
+.login-brand h1{color:var(--brand-2)!important;font-size:27px!important}
+.login-brand .slog{font-size:16px;font-weight:800;color:var(--brand)!important;margin:2px 0 10px}
+.login-brand p,.login-brand li{color:var(--ink-2)!important}
