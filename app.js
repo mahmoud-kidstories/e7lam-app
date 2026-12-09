@@ -34,9 +34,8 @@ function renderLogin() {
   document.getElementById('root').innerHTML = `
   <div class="login">
     <div class="login-brand">
-      <div class="logo"></div>
-      <h1>فريق احلم للأعمال الخيرية</h1>
-      <p class="slog">«${esc(E7_SLOGAN)}»</p>
+      <div class="logo">اح</div>
+      <h1>فريق احلم</h1>
       <p>مساحة الأعضاء: الفعاليات والتسجيل، الحضور بكودك، الساعات والشهادات، وإدارة الفريق.</p>
       <ul>
         <li>${icon('calendar')}<span>سجل في القوافل والموائد والزيارات من موبايلك</span></li>
@@ -68,6 +67,10 @@ function renderLogin() {
       </div>
     </div>
   </div>`;
+  /* lgLogoFix: اللوجو في لوحة الدخول */
+  (function(){ const lg = document.querySelector('.login-brand .logo');
+    if (lg) { lg.style.backgroundImage = 'var(--logo)'; lg.style.backgroundSize = 'contain';
+      lg.style.backgroundRepeat = 'no-repeat'; lg.style.backgroundPosition = 'center'; lg.style.backgroundColor = '#fff'; } })();
 }
 
 function render() {
@@ -92,7 +95,7 @@ function render() {
       </div>
     </div>
     <div class="topbar"><div class="topbar-in">
-      <div class="brand"><div class="logo"></div>
+      <div class="brand"><div class="logo">اح</div>
         <div><div class="brand-name">فريق احلم</div><div class="brand-sub">${esc(E7_SLOGAN)}</div></div></div>
       <div class="grow"></div>
       <div class="user-pill">
