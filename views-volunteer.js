@@ -8,6 +8,7 @@ function vHome() {
   const tier = nextTier(h);
   const anns = S.announcements.slice().sort((a, b) => d(b.date) - d(a.date)).slice(0, 2);
   return `
+  <p class="ayah-in">${esc(E7_AYAH.text)}<span>${esc(E7_AYAH.ref)}</span></p>
   <div class="page-head">
     <h1>أهلاً ${esc(m.name.split(' ')[0])}</h1>
     <p>${fullDate(new Date().toISOString())} — عندك ${upcoming().filter(e => isRegistered(e, S.me)).length} فعاليات مسجل فيها</p>
@@ -189,6 +190,16 @@ function vProfile() {
       <span class="badge b-grey">${esc(committee(m.committee).name)}</span>
       ${canSeeCases() ? '<span class="badge b-amber">يشوف بيانات الحالات</span>' : '<span class="badge b-grey">مش بيشوف بيانات الحالات</span>'}
       ${isHR() ? '<span class="badge b-blue">يعتمد الأعضاء الجدد</span>' : ''}
+    </div>
+  </div>
+  <div class="card mt16">
+    <h3 style="font-size:15px" class="mb8">كودك الشخصي</h3>
+    <div class="row" style="gap:18px;flex-wrap:wrap">
+      <div class="qrbox" id="memQr"></div>
+      <div style="flex:1;min-width:180px">
+        <p class="small muted">بالكود ده بتدخل، وبتسجل حضورك في الفعاليات. الكارت فيه نفس الكود كـQR — متبعتوش لحد.</p>
+        <div class="code-big mt8">${esc(m.code || '—')}</div>
+      </div>
     </div>
   </div>`;
 }
