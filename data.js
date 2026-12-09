@@ -128,11 +128,17 @@ const E7_SEED = {
   ]
 };
 
-/* الشعار وسطر الحكمة وأبواب الدخول */
+/* ===== سطر «وتعاونوا» في الصفحة الرئيسية =====
+   غيّر النص والسند من هنا وبس — الصفحة بتقراه لوحدها. */
 const E7_SLOGAN = 'منقذ نجم البحر';
+
 const E7_AYAH = { text: '«المؤمن للمؤمن كالبنيان يشد بعضه بعضا»', ref: 'متفق عليه' };
+
+/* ===== أبواب الدخول =====
+   كل باب صفحة لوحده. عشان تضيف دور تالت/رابع: زوّد عنصر هنا + صفحة HTML صغيرة.
+   غيّر label بس لو اسم الدور اتظبط عند الفريق. */
 const E7_ENTRIES = [
-  { key:'volunteer', file:'volunteer.html', label:'متطوع', title:'دخول المتطوعين', icon:'heart' },
-  { key:'team', file:'team.html', label:'مسؤول', title:'دخول المسؤولين', icon:'users' },
-  { key:'board', file:'board.html', label:'إدارة', title:'دخول الإدارة', icon:'shield' }
+  { key:'volunteer', file:'volunteer.html', label:'متطوع',  title:'دخول المتطوعين', icon:'heart' },
+  { key:'team',      file:'team.html',      label:'مسؤول', title:'دخول المسؤولين', icon:'users' },
+  { key:'board',     file:'board.html',     label:'إدارة', title:'دخول الإدارة', icon:'shield' }
 ];
