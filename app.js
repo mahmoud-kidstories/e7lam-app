@@ -36,10 +36,10 @@ function renderLogin() {
     <div class="login-brand">
       <div class="logo">اح</div>
       <h1>فريق احلم</h1>
-      <p>مكان واحد للأعضاء: الفعاليات والتسجيل، الحضور بالكود، الساعات والشهادات، وإدارة الفريق.</p>
+      <p>مساحة الأعضاء: الفعاليات والتسجيل، الحضور بكودك، الساعات والشهادات، وإدارة الفريق.</p>
       <ul>
         <li>${icon('calendar')}<span>سجل في القوافل والموائد والزيارات من موبايلك</span></li>
-        <li>${icon('qr')}<span>حضور بالكود الشخصي أو الـQR والساعات بتتحسب لوحدها</span></li>
+        <li>${icon('qr')}<span>حضور بكودك الشخصي أو QR الكارت، والساعات بتتحسب لوحدها</span></li>
         <li>${icon('award')}<span>شهادة تطوع جاهزة PDF في أي وقت</span></li>
         <li>${icon('shield')}<span>بيانات الحالات محمية — للجنة المساعدات والرئيس بس</span></li>
       </ul>
@@ -47,23 +47,28 @@ function renderLogin() {
     <div class="login-form-wrap">
       <div class="login-card">
         <h2>تسجيل الدخول</h2>
-        <p class="small muted mt8">كل عضو له كود شخصي خاص بيه، والدخول بالكود + رقم موبايله.</p>
-        <div class="field mt16"><label>الكود الشخصي</label><input id="lgCode" placeholder="E7-1042" dir="ltr" value="E7-1042"></div>
-        <div class="field"><label>رقم الموبايل</label><input id="lgPhone" placeholder="0100 000 0000" dir="ltr" value="0100 000 0000"></div>
+        <p class="small muted mt8">ادخل بكودك الشخصي ورقم الموبايل المسجل عند لجنة الموارد البشرية. الكود بيوصلك مع كارت العضوية، ومطبوع عليه QR بيفتح نفس الصفحة.</p>
+        <div class="field mt16"><label>كود الدخول الشخصي</label><input id="lgCode" placeholder="482913" dir="ltr" inputmode="numeric" value="482913"></div>
+        <div class="field"><label>رقم الموبايل</label><input id="lgPhone" placeholder="0100 000 0000" dir="ltr" inputmode="tel" value="0100 000 0000"></div>
         <button class="btn block" data-act="login">دخول</button>
+        <div class="row mt12" style="gap:8px;flex-wrap:wrap">
+          <a class="btn sm ghost" href="index.html">الصفحة الرئيسية</a>
+          <a class="btn sm ghost" href="guest.html">صفحة الزائر</a>
+        </div>
         <div class="demo-box">
           <div class="lab">نسخة تجريبية — بيانات وهمية</div>
-          <div class="small">كود <code>E7-1042</code> · موبايل <code>0100 000 0000</code> (مسؤول)</div>
+          <div class="small">كود <code>482913</code> · موبايل <code>0100 000 0000</code></div>
           <div class="demo-quick">
-            <button data-act="quick" data-role="volunteer">متطوع</button>
-            <button data-act="quick" data-role="member">عضو فريق</button>
-            <button data-act="quick" data-role="owner">مسؤول</button>
+            <button data-act="quick" data-role="volunteer">كمتطوع</button>
+            <button data-act="quick" data-role="member">كعضو فريق</button>
+            <button data-act="quick" data-role="owner">كمسؤول</button>
           </div>
         </div>
       </div>
     </div>
   </div>`;
 }
+
 function render() {
   if (!loggedIn) { renderLogin(); return; }
   const { path, params } = parseRoute();
@@ -77,7 +82,7 @@ function render() {
     <div class="demo-bar">
       <div><b>نسخة تجريبية</b> — بيانات وهمية، مش بيانات الفريق الحقيقية</div>
       <div class="roles">
-        <span class="tiny">شوف التطبيق كـ:</span>
+        <span class="tiny">شوف الصفحة كـ:</span>
         <button class="${S.role === 'volunteer' ? 'on' : ''}" data-act="role" data-role="volunteer">متطوع</button>
         <button class="${S.role === 'member' ? 'on' : ''}" data-act="role" data-role="member">عضو فريق</button>
         <button class="${S.role === 'hr' ? 'on' : ''}" data-act="role" data-role="hr">الموارد البشرية</button>
@@ -87,7 +92,7 @@ function render() {
     </div>
     <div class="topbar"><div class="topbar-in">
       <div class="brand"><div class="logo">اح</div>
-        <div><div class="brand-name">فريق احلم</div><div class="brand-sub">تطبيق الأعضاء</div></div></div>
+        <div><div class="brand-name">فريق احلم</div><div class="brand-sub">${esc(E7_SLOGAN)}</div></div></div>
       <div class="grow"></div>
       <div class="user-pill">
         ${avatar(m)}
@@ -114,6 +119,7 @@ function render() {
   </div>`;
 
   if (path[0] === 'team' && path[1] === 'attendance') drawQR();
+  if (path[0] === 'profile') drawMemberQR();
   if (path[0] === 'team' && path[1] === 'members') {
     const s = document.getElementById('memSearch');
     if (s) {
@@ -175,6 +181,21 @@ function drawQR() {
   } catch (e) { el.textContent = 'QR'; }
 }
 
+function drawMemberQR() {
+  const el = document.getElementById('memQr');
+  const m = me();
+  if (!el || !m || typeof qrcode !== 'function') return;
+  try {
+    const base = location.origin + location.pathname;
+    const qr = qrcode(0, 'M');
+    qr.addData(base + '?c=' + encodeURIComponent(m.code || ''));
+    qr.make();
+    el.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0 });
+    const svg = el.querySelector('svg');
+    if (svg) { svg.setAttribute('width', '190'); svg.setAttribute('height', '190'); }
+  } catch (e) { el.textContent = 'QR'; }
+}
+
 /* ===== actions ===== */
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-act]');
@@ -183,14 +204,15 @@ document.addEventListener('click', (e) => {
   const id = t.dataset.id;
 
   if (act === 'login') {
-    const idv = ($('#lgId').value || '').trim().toUpperCase();
+    const code = ($('#lgCode').value || '').trim().toUpperCase().replace(/\s/g, '');
     const ph = ($('#lgPhone').value || '').replace(/\D/g, '');
-    const em = ($('#lgEmail').value || '').trim().toLowerCase();
-    const found = S.members.find(m => m.id.toUpperCase() === idv &&
-      (m.phone.replace(/\D/g, '') === ph || m.email.toLowerCase() === em));
-    if (!found) { toast('البيانات مش مطابقة لسجل العضو — راجع رقم العضوية والموبايل'); return; }
+    const found = memberByCode(code);
+    if (!found || found.phone.replace(/\D/g, '') !== ph) {
+      toast('الكود أو رقم الموبايل مش مطابق لسجل العضو');
+      return;
+    }
     S.me = found.id;
-    S.role = found.role === 'متطوع' ? 'volunteer' : 'member';
+    S.role = roleFromMember(found);
     saveState(); loggedIn = true;
     location.hash = '#/home';
     render(); return;
@@ -206,7 +228,7 @@ document.addEventListener('click', (e) => {
     S.role = t.dataset.role; saveState();
     location.hash = S.role === 'volunteer' ? '#/home' : '#/team';
     render();
-    toast('بقيت شايف التطبيق كـ ' + ROLE_LABEL[S.role]);
+    toast('بقيت شايف الصفحة كـ ' + ROLE_LABEL[S.role]);
     return;
   }
   if (act === 'filter') { evFilter = t.dataset.v; render(); return; }
@@ -232,6 +254,16 @@ document.addEventListener('click', (e) => {
     saveState(); render();
     toast('حضورك اتسجل — ' + ev.hours + ' ساعات اتضافت'); return;
   }
+  if (act === 'attend-code') {
+    const ev = evById(t.dataset.ev);
+    const m = memberByCode($('#attCode').value);
+    if (!m) { toast('مفيش عضو بالكود ده'); return; }
+    ev.attended = ev.attended || [];
+    if (ev.attended.includes(m.id)) { toast(m.name + ' حضوره مسجل بالفعل'); return; }
+    ev.attended.push(m.id); saveState(); render();
+    toast('تم تسجيل حضور ' + m.name + ' — ' + ev.hours + ' ساعات');
+    return;
+  }
   if (act === 'attend-manual') {
     const ev = evById(t.dataset.ev);
     ev.attended = ev.attended || [];
@@ -251,7 +283,8 @@ document.addEventListener('click', (e) => {
   if (act === 'approve') {
     const r = S.requests.find(x => x.id === id);
     const num = 1100 + S.members.length;
-    S.members.push({ id: 'E7-' + num, name: r.name, phone: r.phone, email: r.email, committee: r.committee, role: 'متطوع', joined: new Date().toISOString().slice(0, 10), status: 'نشط' });
+    S.members.push({ id: 'E7-' + num, name: r.name, phone: r.phone, email: r.email, committee: r.committee, role: 'متطوع', joined: new Date().toISOString().slice(0, 10), status: 'نشط',
+      code: String(Math.floor(100000 + Math.random() * 900000)) });
     S.requests = S.requests.filter(x => x.id !== id);
     saveState(); render(); toast('تم اعتماد ' + r.name + ' كعضو — رقم عضويته E7-' + num); return;
   }
@@ -288,12 +321,14 @@ window.addEventListener('hashchange', () => { render(); if (loggedIn) window.scr
 /* boot */
 (function boot() {
   const params = new URLSearchParams(location.search);
-  const c = (params.get('c') || '').trim().toUpperCase();
+  const code = (params.get('c') || '').trim().toUpperCase().replace(/\s/g, '');
   const ph = (params.get('p') || '').replace(/\D/g, '');
-  if (c && ph) {
-    const f = memberByCode(c);
-    if (f && f.phone.replace(/\D/g, '') === ph) { S.me = f.id; S.role = roleFromMember(f); loggedIn = true; saveState(); }
+  if (code) {
+    const m = memberByCode(code);
+    if (m && (!ph || m.phone.replace(/\D/g, '') === ph)) {
+      S.me = m.id; S.role = roleFromMember(m); saveState(); loggedIn = true;
+    }
   }
-  if (!loggedIn && params.get('auto')) { S.role = params.get('auto'); loggedIn = true; }
+  if (params.get('auto')) { S.role = params.get('auto'); loggedIn = true; }
   render();
 })();
