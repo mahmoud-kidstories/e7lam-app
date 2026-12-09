@@ -59,7 +59,7 @@ function renderLogin() {
         <div class="field"><label>رقم الموبايل</label><input id="lgPhone" placeholder="0100 000 0000" dir="ltr" inputmode="tel" value="${pickRole === 'owner' ? '0100 000 0000' : pickRole === 'member' ? '0103 333 3333' : pickRole === 'volunteer' ? '0108 888 8888' : ''}"></div>
         <button class="btn block" data-act="login">دخول</button>
         <div class="row mt12" style="gap:8px;flex-wrap:wrap">
-          <a class="btn sm ghost" href="index.html">الصفحة الرئيسية</a>
+          <a class="btn sm ghost" href="index.html">الموقع الرئيسي</a>
           <a class="btn sm ghost" href="guest.html">صفحة الزائر</a>
         </div>
         <div class="demo-box">
