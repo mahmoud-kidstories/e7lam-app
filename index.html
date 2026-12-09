@@ -40,7 +40,7 @@
 <body>
 
 <div class="nav"><div class="nav-in">
-  <a class="brand" href="index.html"><div class="logo">اح</div>
+  <a class="brand" href="index.html"><div class="logo"></div>
     <div><div class="brand-name">فريق احلم</div><div class="brand-sub">للأعمال الخيرية</div></div></a>
   <div class="grow"></div>
   <div class="links">
@@ -57,8 +57,9 @@
 <p class="ayah" id="ayah">«المؤمن للمؤمن كالبنيان يشد بعضه بعضا»<span>متفق عليه</span></p>
 
 <div class="lp-hero"><div class="wrap">
-  <h1>فريق احلم</h1>
-  <p class="slogan" id="slogan">منقذ نجم البحر</p>
+  <div class="mark-hero"></div>
+  <h1>فريق احلم للأعمال الخيرية</h1>
+  <p class="slogan" id="slogan">«منقذ نجم البحر»</p>
   <p class="lead">قوافل طبية وتموينية، موائد رحمن، تسقيف بيوت، وزيارات أيتام — فريق طلابي من كلية العلوم، جامعة عين شمس، من ٢٠١٤.</p>
   <div class="row mt24" style="gap:10px;justify-content:center;flex-wrap:wrap">
     <a class="btn" href="#entrances">دخول الأعضاء</a>
@@ -162,7 +163,7 @@
 (function () {
   var el = document.getElementById('ayah');
   var sl = document.getElementById('slogan');
-  if (sl && typeof E7_SLOGAN !== 'undefined') sl.textContent = E7_SLOGAN;
+  if (sl && typeof E7_SLOGAN !== 'undefined') sl.textContent = '«' + E7_SLOGAN + '»';
   if (el && typeof E7_AYAH !== 'undefined') {
     el.innerHTML = E7_AYAH.text + '<span>' + E7_AYAH.ref + '</span>';
   }
