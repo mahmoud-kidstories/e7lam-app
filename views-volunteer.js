@@ -96,7 +96,7 @@ function vHours() {
   const h = myHours(), tier = nextTier(h), pct = Math.min(100, Math.round(h / tier * 100));
   const attended = S.events.filter(e => (e.attended || []).includes(S.me)).sort((a, b) => d(b.date) - d(a.date));
   return `
-  <div class="page-head"><h1>ساعاتي وإنجيلي</h1><p>كل ساعة بتتسجل بحضورك، والشهادة بتتطلع لوحدها.</p></div>
+  <div class="page-head"><h1>ساعاتي وإنجازاتي</h1><p>كل ساعة بتتسجل بحضورك، والشهادة بتتطلع لوحدها.</p></div>
   <div class="card progress-card">
     <div class="ring" style="--p:${pct}"><div><b>${h}</b><span>ساعة</span></div></div>
     <div class="grow">
