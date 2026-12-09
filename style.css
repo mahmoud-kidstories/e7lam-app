@@ -19,6 +19,7 @@
   --shadow:0 8px 28px rgba(14,60,45,.07);
   --shadow-lg:0 18px 50px rgba(14,60,45,.13);
 }
+@media(max-width:760px){table{min-width:0!important;font-size:12px}.tbl-wrap{overflow-x:auto}.tbl-wrap th,.tbl-wrap td{padding:9px 7px;vertical-align:middle}.tbl-wrap .who{gap:6px}.tbl-wrap .who b{font-size:12.5px}.tbl-wrap .btn.sm{padding:5px 9px;font-size:11px;white-space:nowrap}.tbl-wrap .badge{font-size:10.5px;padding:2px 7px}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:Cairo,'Noto Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);
@@ -433,14 +434,3 @@ tr:hover td{background:#fafcfb}
 .role-pick .rp:hover{border-color:var(--brand-line);background:var(--brand-soft)}
 .role-pick .rp.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-2);box-shadow:0 4px 14px rgba(229,133,74,.16)}
 .role-pick .rp.on svg{color:var(--brand-2)}
-
-/* mobile tables: الجداول تفضل جوه الكارت */
-@media(max-width:760px){
-  table{min-width:0!important;font-size:12px}
-  .tbl-wrap{overflow-x:auto}
-  .tbl-wrap th,.tbl-wrap td{padding:9px 7px;vertical-align:middle}
-  .tbl-wrap .who{gap:6px}
-  .tbl-wrap .who b{font-size:12.5px}
-  .tbl-wrap .btn.sm{padding:5px 9px;font-size:11px;white-space:nowrap}
-  .tbl-wrap .badge{font-size:10.5px;padding:2px 7px}
-}
