@@ -12,6 +12,7 @@ function tDash() {
   })).sort((a, b) => b.n - a.n);
   const maxN = Math.max(...byCommittee.map(c => c.n));
   return `
+  <p class="ayah-in">${esc(E7_AYAH.text)}<span>${esc(E7_AYAH.ref)}</span></p>
   <div class="page-head"><h1>لوحة الفريق</h1><p>نظرة سريعة على الأعضاء والفعاليات والحضور.</p></div>
   <div class="kpis">
     ${kpi('أعضاء الفريق', S.members.length, `${active} نشط`, 'users')}
@@ -170,6 +171,12 @@ function tAttendance() {
       <div class="qrbox" id="qrTarget"></div>
       <div class="code-big mt16">${esc(ev.code)}</div>
       <p class="tiny muted mt8">أو افتح الرابط: <span dir="ltr">#/checkin/${ev.id}</span></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <p class="small muted mb8">تسجيل حضور بكود العضو</p>
+      <div class="row" style="gap:8px">
+        <input id="attCode" placeholder="482913" dir="ltr" inputmode="numeric" style="flex:1;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff">
+        <button class="btn sm" data-act="attend-code" data-ev="${ev.id}">سجّل</button>
+      </div>
     </div>
     <div class="card">
       <div class="spread mb12"><h3 style="font-size:15px">المسجلين (${regs.length})</h3>
@@ -214,7 +221,7 @@ function tHours() {
 
 function tAnnounce() {
   return `
-  <div class="page-head"><h1>الإعلانات</h1><p>أي إعلان بتكتبه بيوصل لكل المتطوعين في التطبيق.</p></div>
+  <div class="page-head"><h1>الإعلانات</h1><p>أي إعلان بتكتبه بيوصل لكل المتطوعين على صفحاتهم.</p></div>
   <div class="card mb16">
     <div class="field"><label>العنوان</label><input id="anTitle" placeholder="مثال: تأجيل قافلة الجمعة"></div>
     <div class="field"><label>النص</label><textarea id="anBody" placeholder="اكتب التفاصيل..."></textarea></div>
