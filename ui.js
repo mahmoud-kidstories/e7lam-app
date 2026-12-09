@@ -102,6 +102,8 @@ function nextTier(h) { return h < 25 ? 25 : h < 50 ? 50 : h < 100 ? 100 : 200; }
 
 /* permissions */
 const ROLE_LABEL = { volunteer: 'متطوع', member: 'عضو فريق', hr: 'الموارد البشرية', owner: 'المسؤول (مالك التطبيق)' };
+function roleFromMember(m) { if (!m) return 'volunteer'; if (m.owner) return 'owner'; if (m.committee === 'hr' || m.role === 'رئيس الفريق' || m.role === 'نائب الرئيس') return 'hr'; if (m.role === 'متطوع') return 'volunteer'; return 'member'; }
+function memberByCode(code) { const c = String(code || '').trim().toUpperCase().replace(/s/g, ''); return S.members.find(m => String(m.code || '').toUpperCase() === c); }
 function isOwner() { return S.role === 'owner'; }
 function isHR() { return S.role === 'hr' || isOwner(); }
 function isTeam() { return S.role !== 'volunteer'; }
