@@ -423,3 +423,13 @@ tr:hover td{background:#fafcfb}
 .login-brand p,.login-brand li{color:var(--ink-2)!important}
 .topbar .brand .logo,.nav .brand .logo{background-image:var(--logo)!important;background-size:contain!important;
   background-repeat:no-repeat!important;background-position:center!important}
+
+/* اختيار الباب في شاشة الدخول */
+.role-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.role-pick .rp{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;color:var(--ink-2);
+  font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s}
+.role-pick .rp svg{width:20px;height:20px;color:var(--brand)}
+.role-pick .rp:hover{border-color:var(--brand-line);background:var(--brand-soft)}
+.role-pick .rp.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-2);box-shadow:0 4px 14px rgba(229,133,74,.16)}
+.role-pick .rp.on svg{color:var(--brand-2)}
