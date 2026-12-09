@@ -3,7 +3,6 @@ const LS_KEY = 'e7lam_demo_v1';
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-
 const ICON = {
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
@@ -35,3 +34,117 @@ const ICON = {
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n] || ''}</svg>`;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const AR_DAYS = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+
+function d(iso) { return new Date(iso); }
+function dayNum(iso) { return d(iso).getDate(); }
+function monthName(iso) { return AR_MONTHS[d(iso).getMonth()]; }
+function weekday(iso) { return AR_DAYS[d(iso).getDay()]; }
+function timeStr(iso) {
+  const t = d(iso), h = t.getHours(), m = t.getMinutes();
+  const hh = h % 12 === 0 ? 12 : h % 12, suf = h < 12 ? 'ص' : 'م';
+  return `${hh}:${String(m).padStart(2, '0')} ${suf}`;
+}
+function fullDate(iso) { return `${weekday(iso)} ${dayNum(iso)} ${monthName(iso)} — ${timeStr(iso)}`; }
+function shortDate(iso) { return `${dayNum(iso)} ${monthName(iso)} ${d(iso).getFullYear()}`; }
+function relTime(iso) {
+  const diff = (Date.now() - d(iso).getTime()) / 3600000;
+  if (diff < 1) return 'من شوية';
+  if (diff < 24) return `من ${Math.round(diff)} ساعة`;
+  const days = Math.round(diff / 24);
+  return days === 1 ? 'امبارح' : `من ${days} يوم`;
+}
+const initials = (n) => n.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+const AV_COLORS = ['#C2550B', '#2f6fd0', '#b8452f', '#7a3fa8', '#0f7f8a', '#8a5a10'];
+function avatar(m, cls = '') {
+  const i = (m.name || '?').length % AV_COLORS.length;
+  return `<div class="avatar ${cls}" style="background:${AV_COLORS[i]}">${esc(initials(m.name || '؟'))}</div>`;
+}
+function committee(id) { return E7_COMMITTEES.find(c => c.id === id) || { name: '—', color: '#666' }; }
+function committeeChip(id) {
+  const c = committee(id);
+  return `<span class="chip" style="background:${c.color}14;color:${c.color}">${esc(c.name)}</span>`;
+}
+
+/* ===== state ===== */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.version === E7_SEED.version) return parsed;
+    }
+  } catch (e) { /* ignore */ }
+  const fresh = JSON.parse(JSON.stringify(E7_SEED));
+  localStorage.setItem(LS_KEY, JSON.stringify(fresh));
+  return fresh;
+}
+function saveState() { localStorage.setItem(LS_KEY, JSON.stringify(S)); }
+function resetState() { localStorage.removeItem(LS_KEY); S = loadState(); render(); toast('تم رجوع البيانات التجريبية لأصلها'); }
+
+function me() { return S.members.find(m => m.id === S.me) || S.members[0]; }
+function memberById(id) { return S.members.find(m => m.id === id); }
+function evById(id) { return S.events.find(e => e.id === id); }
+function hoursOf(id) {
+  return S.events.reduce((sum, e) => sum + ((e.attended || []).includes(id) ? (e.hours || 0) : 0), 0);
+}
+function eventsCount(id) {
+  return S.events.filter(e => (e.attended || []).includes(id)).length;
+}
+function myHours() { return hoursOf(S.me); }
+function isRegistered(ev, id) { return (ev.registered || []).includes(id); }
+function spotsLeft(ev) { return Math.max(0, ev.capacity - (ev.registered || []).length); }
+function upcoming() {
+  return S.events.filter(e => e.status === 'قادم').sort((a, b) => d(a.date) - d(b.date));
+}
+function pastEvents() { return S.events.filter(e => e.status === 'منتهي').sort((a, b) => d(b.date) - d(a.date)); }
+function nextTier(h) { return h < 25 ? 25 : h < 50 ? 50 : h < 100 ? 100 : 200; }
+
+/* permissions */
+const ROLE_LABEL = { volunteer: 'متطوع', member: 'عضو فريق', hr: 'الموارد البشرية', owner: 'المسؤول (مالك التطبيق)' };
+function isOwner() { return S.role === 'owner'; }
+function isHR() { return S.role === 'hr' || isOwner(); }
+function isTeam() { return S.role !== 'volunteer'; }
+function canSeeCases() {
+  if (isOwner()) return true;
+  const m = me();
+  return isTeam() && (m.committee === 'aid' || m.role === 'رئيس الفريق' || m.role === 'نائب الرئيس');
+}
+
+/* ===== ui bits ===== */
+function toast(msg) {
+  let t = $('#toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  requestAnimationFrame(() => t.classList.add('on'));
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('on'), 2600);
+}
+function emptyState(txt, ic = 'clip') {
+  return `<div class="empty">${icon(ic)}<p>${esc(txt)}</p></div>`;
+}
+function kpi(label, val, sub, ic) {
+  return `<div class="kpi"><div class="ico">${icon(ic)}</div><div class="lab">${esc(label)}</div>
+    <div class="val">${val}</div><div class="sub">${esc(sub || '')}</div></div>`;
+}
+function eventCard(ev) {
+  const left = spotsLeft(ev);
+  const pct = Math.round(((ev.registered || []).length / ev.capacity) * 100);
+  const reg = isRegistered(ev, S.me);
+  return `<div class="ev">
+    <div class="date"><b>${dayNum(ev.date)}</b><span>${monthName(ev.date)}</span></div>
+    <div class="body">
+      <div class="row" style="gap:8px;flex-wrap:wrap"><h3>${esc(ev.title)}</h3>${committeeChip(ev.committee)}</div>
+      <div class="meta">
+        <span>${icon('clock')}${timeStr(ev.date)}</span>
+        <span>${icon('pin')}${esc(ev.place)}</span>
+        <span>${icon('award')}${ev.hours} ساعات</span>
+      </div>
+      <div class="bar ${left <= 5 ? 'warn' : ''}"><i style="width:${pct}%"></i></div>
+      <div class="tiny muted mt8">${(ev.registered || []).length} من ${ev.capacity} متطوع${left <= 5 ? ' — فاضل ' + left + ' أماكن' : ''}</div>
+    </div>
+    <div class="side-act">
+      <a class="btn sm ${reg ? 'ghost' : ''}" href="#/event/${ev.id}">${reg ? 'مسجل ✓' : 'تفاصيل'}</a>
+    </div>
+  </div>`;
+}
