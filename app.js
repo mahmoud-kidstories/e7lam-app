@@ -30,6 +30,7 @@ function navForRole() {
   return isTeam() ? VOL_NAV.slice(0, 4).concat(TEAM_NAV) : VOL_NAV;
 }
 
+let pickRole = '';
 function renderLogin() {
   document.getElementById('root').innerHTML = `
   <div class="login">
@@ -48,9 +49,14 @@ function renderLogin() {
     <div class="login-form-wrap">
       <div class="login-card">
         <h2>تسجيل الدخول</h2>
-        <p class="small muted mt8">ادخل بكودك الشخصي ورقم الموبايل المسجل عند لجنة الموارد البشرية. الكود بيوصلك مع كارت العضوية، ومطبوع عليه QR بيفتح نفس الصفحة.</p>
-        <div class="field mt16"><label>كود الدخول الشخصي</label><input id="lgCode" placeholder="482913" dir="ltr" inputmode="numeric" value="482913"></div>
-        <div class="field"><label>رقم الموبايل</label><input id="lgPhone" placeholder="0100 000 0000" dir="ltr" inputmode="tel" value="0100 000 0000"></div>
+        <p class="small muted mt8">اختار بابك الأول: متطوع، مسؤول، ولا إدارة — وبعدها ادخل بكودك الشخصي ورقم موبايلك.</p>
+        <div class="role-pick mt12">
+          <button class="rp ${pickRole === 'volunteer' ? 'on' : ''}" data-act="pick-role" data-role="volunteer">${icon('heart')}<span>متطوع</span></button>
+          <button class="rp ${pickRole === 'member' ? 'on' : ''}" data-act="pick-role" data-role="member">${icon('users')}<span>مسؤول</span></button>
+          <button class="rp ${pickRole === 'owner' ? 'on' : ''}" data-act="pick-role" data-role="owner">${icon('shield')}<span>إدارة</span></button>
+        </div>
+        <div class="field mt16"><label>كود الدخول الشخصي</label><input id="lgCode" placeholder="الكود الشخصي" dir="ltr" inputmode="numeric" value="${pickRole === 'owner' ? '482913' : pickRole === 'member' ? '730192' : pickRole === 'volunteer' ? '907321' : ''}"></div>
+        <div class="field"><label>رقم الموبايل</label><input id="lgPhone" placeholder="0100 000 0000" dir="ltr" inputmode="tel" value="${pickRole === 'owner' ? '0100 000 0000' : pickRole === 'member' ? '0103 333 3333' : pickRole === 'volunteer' ? '0108 888 8888' : ''}"></div>
         <button class="btn block" data-act="login">دخول</button>
         <div class="row mt12" style="gap:8px;flex-wrap:wrap">
           <a class="btn sm ghost" href="index.html">الصفحة الرئيسية</a>
@@ -59,12 +65,7 @@ function renderLogin() {
         <div class="demo-box">
           <div class="lab">نسخة تجريبية — بيانات وهمية</div>
           <div class="small">كود <code>482913</code> · موبايل <code>0100 000 0000</code></div>
-          <div class="demo-quick">
-            <button data-act="quick" data-role="volunteer">كمتطوع</button>
-            <button data-act="quick" data-role="member">كعضو فريق</button>
-            <button data-act="quick" data-role="owner">كمسؤول</button>
-          </div>
-        </div>
+          
       </div>
     </div>
   </div>`;
@@ -208,6 +209,7 @@ document.addEventListener('click', (e) => {
   const act = t.dataset.act;
   const id = t.dataset.id;
 
+  if (act === 'pick-role') { pickRole = t.dataset.role; render(); return; }
   if (act === 'login') {
     const code = ($('#lgCode').value || '').trim().toUpperCase().replace(/\s/g, '');
     const ph = ($('#lgPhone').value || '').replace(/\D/g, '');
