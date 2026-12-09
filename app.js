@@ -35,11 +35,11 @@ function renderLogin() {
   <div class="login">
     <div class="login-brand">
       <div class="logo">اح</div>
-      <h1>تطبيق فريق احلم</h1>
-      <p>مكان واحد للأعضاء: الفعاليات والتسجيل، الحضور بالـQR، الساعات والشهادات، وإدارة الفريق.</p>
+      <h1>فريق احلم</h1>
+      <p>مكان واحد للأعضاء: الفعاليات والتسجيل، الحضور بالكود، الساعات والشهادات، وإدارة الفريق.</p>
       <ul>
         <li>${icon('calendar')}<span>سجل في القوافل والموائد والزيارات من موبايلك</span></li>
-        <li>${icon('qr')}<span>حضور بكود QR وساعات بتتحسب لوحدها</span></li>
+        <li>${icon('qr')}<span>حضور بالكود الشخصي أو الـQR والساعات بتتحسب لوحدها</span></li>
         <li>${icon('award')}<span>شهادة تطوع جاهزة PDF في أي وقت</span></li>
         <li>${icon('shield')}<span>بيانات الحالات محمية — للجنة المساعدات والرئيس بس</span></li>
       </ul>
@@ -47,25 +47,23 @@ function renderLogin() {
     <div class="login-form-wrap">
       <div class="login-card">
         <h2>تسجيل الدخول</h2>
-        <p class="small muted mt8">الدخول برقم العضوية + رقم الموبايل + الإيميل المسجل عند لجنة الموارد البشرية.</p>
-        <div class="field mt16"><label>رقم العضوية</label><input id="lgId" placeholder="E7-1042" dir="ltr" value="E7-1042"></div>
+        <p class="small muted mt8">كل عضو له كود شخصي خاص بيه، والدخول بالكود + رقم موبايله.</p>
+        <div class="field mt16"><label>الكود الشخصي</label><input id="lgCode" placeholder="E7-1042" dir="ltr" value="E7-1042"></div>
         <div class="field"><label>رقم الموبايل</label><input id="lgPhone" placeholder="0100 000 0000" dir="ltr" value="0100 000 0000"></div>
-        <div class="field"><label>الإيميل</label><input id="lgEmail" placeholder="you@example.com" dir="ltr" value="demo@e7lam.app"></div>
         <button class="btn block" data-act="login">دخول</button>
         <div class="demo-box">
           <div class="lab">نسخة تجريبية — بيانات وهمية</div>
-          <div class="small">عضوية <code>E7-1042</code> · موبايل <code>0100 000 0000</code> · إيميل <code>demo@e7lam.app</code></div>
+          <div class="small">كود <code>E7-1042</code> · موبايل <code>0100 000 0000</code> (مسؤول)</div>
           <div class="demo-quick">
-            <button data-act="quick" data-role="volunteer">دخول كمتطوع</button>
-            <button data-act="quick" data-role="member">دخول كعضو فريق</button>
-            <button data-act="quick" data-role="owner">دخول كمسؤول</button>
+            <button data-act="quick" data-role="volunteer">متطوع</button>
+            <button data-act="quick" data-role="member">عضو فريق</button>
+            <button data-act="quick" data-role="owner">مسؤول</button>
           </div>
         </div>
       </div>
     </div>
   </div>`;
 }
-
 function render() {
   if (!loggedIn) { renderLogin(); return; }
   const { path, params } = parseRoute();
@@ -185,11 +183,17 @@ document.addEventListener('click', (e) => {
   const id = t.dataset.id;
 
   if (act === 'login') {
-    const code = ($('#lgCode').value || '').trim().toUpperCase().replace(/\s/g, '');
+    const idv = ($('#lgId').value || '').trim().toUpperCase();
     const ph = ($('#lgPhone').value || '').replace(/\D/g, '');
-    const found = memberByCode(code);
-    if (!found || found.phone.replace(/\D/g, '') !== ph) { toast('الكود أو رقم الموبايل مش مطابق لسجل العضو'); return; }
-    S.me = found.id; S.role = roleFromMember(found); saveState(); loggedIn = true; location.hash = '#/home'; render(); return;
+    const em = ($('#lgEmail').value || '').trim().toLowerCase();
+    const found = S.members.find(m => m.id.toUpperCase() === idv &&
+      (m.phone.replace(/\D/g, '') === ph || m.email.toLowerCase() === em));
+    if (!found) { toast('البيانات مش مطابقة لسجل العضو — راجع رقم العضوية والموبايل'); return; }
+    S.me = found.id;
+    S.role = found.role === 'متطوع' ? 'volunteer' : 'member';
+    saveState(); loggedIn = true;
+    location.hash = '#/home';
+    render(); return;
   }
   if (act === 'quick') {
     S.role = t.dataset.role; saveState(); loggedIn = true;
@@ -284,6 +288,12 @@ window.addEventListener('hashchange', () => { render(); if (loggedIn) window.scr
 /* boot */
 (function boot() {
   const params = new URLSearchParams(location.search);
-  if (params.get('auto')) { S.role = params.get('auto'); loggedIn = true; }
+  const c = (params.get('c') || '').trim().toUpperCase();
+  const ph = (params.get('p') || '').replace(/\D/g, '');
+  if (c && ph) {
+    const f = memberByCode(c);
+    if (f && f.phone.replace(/\D/g, '') === ph) { S.me = f.id; S.role = roleFromMember(f); loggedIn = true; saveState(); }
+  }
+  if (!loggedIn && params.get('auto')) { S.role = params.get('auto'); loggedIn = true; }
   render();
 })();
