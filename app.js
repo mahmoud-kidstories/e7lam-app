@@ -35,7 +35,8 @@ function renderLogin() {
   <div class="login">
     <div class="login-brand">
       <div class="logo">اح</div>
-      <h1>فريق احلم</h1>
+      <h1>فريق احلم للأعمال الخيرية</h1>
+      <p class="slog">«${esc(E7_SLOGAN)}»</p>
       <p>مساحة الأعضاء: الفعاليات والتسجيل، الحضور بكودك، الساعات والشهادات، وإدارة الفريق.</p>
       <ul>
         <li>${icon('calendar')}<span>سجل في القوافل والموائد والزيارات من موبايلك</span></li>
