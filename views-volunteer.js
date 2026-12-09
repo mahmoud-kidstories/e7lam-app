@@ -8,6 +8,9 @@ function vHome() {
   const tier = nextTier(h);
   const anns = S.announcements.slice().sort((a, b) => d(b.date) - d(a.date)).slice(0, 2);
   return `
+  <div class="brandhead"><div class="mark"></div><div class="bt">
+    <p class="nm">فريق احلم للأعمال الخيرية</p>
+    <p class="sl">«${esc(E7_SLOGAN)}»</p></div></div>
   <p class="ayah-in">${esc(E7_AYAH.text)}<span>${esc(E7_AYAH.ref)}</span></p>
   <div class="page-head">
     <h1>أهلاً ${esc(m.name.split(' ')[0])}</h1>
