@@ -373,3 +373,8 @@ tr:hover td{background:#fafcfb}
    .logo{background-image:var(--logo);background-size:contain;background-repeat:no-repeat;background-position:center} */
 .logo-star{background-image:var(--logo);background-size:contain;background-repeat:no-repeat;background-position:center}
 .logo-brand{width:auto;height:44px;min-width:44px}
+
+/* ===== الشعار ===== */
+.slogan{margin-top:6px;font-size:15px;font-weight:800;color:var(--brand-2);letter-spacing:.2px}
+.slogan:before,.slogan:after{content:"✳";color:var(--accent);font-size:12px;margin:0 8px;vertical-align:middle}
+.lp-hero .slogan{font-size:17px}
