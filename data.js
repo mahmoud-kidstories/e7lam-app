@@ -2,7 +2,7 @@
    النسخة الحقيقية هتجيب البيانات من قاعدة بيانات محمية. */
 
 const E7_COMMITTEES = [
-  { id: 'convoys', name: 'القوافل',        color: '#C2550B' },
+  { id: 'convoys', name: 'القوافل',        color: '#9A5A26' },
   { id: 'aid',     name: 'المساعدات',      color: '#2f6fd0' },
   { id: 'life',    name: 'حياة إنسان',     color: '#b8452f' },
   { id: 'hr',      name: 'الموارد البشرية', color: '#8a5a10' },
@@ -14,28 +14,28 @@ const E7_COMMITTEES = [
 const E7_ROLES = ['متطوع', 'عضو فريق', 'قائد لجنة', 'نائب الرئيس', 'رئيس الفريق'];
 
 const E7_SEED = {
-  version: 4,
+  version: 5,
   team: { name: 'فريق احلم للأعمال الخيرية', short: 'احلم', since: '2013' },
   me: 'E7-1042',
   role: 'volunteer',
   members: [
-    { id:'E7-1042', name:'محمود عبدالرحمن', phone:'0100 000 0000', email:'demo@e7lam.app', committee:'convoys', role:'قائد لجنة', joined:'2015-03-01', status:'نشط' },
-    { id:'E7-1001', name:'سارة حسن',        phone:'0101 111 1111', email:'sara@example.com',   committee:'hr',      role:'رئيس الفريق', joined:'2016-01-12', status:'نشط' },
-    { id:'E7-1007', name:'محمد فتحي',       phone:'0102 222 2222', email:'m.fathy@example.com',committee:'pr',      role:'نائب الرئيس', joined:'2016-05-20', status:'نشط' },
-    { id:'E7-1013', name:'ندى عمرو',        phone:'0103 333 3333', email:'nada@example.com',   committee:'aid',     role:'قائد لجنة', joined:'2018-02-03', status:'نشط' },
-    { id:'E7-1020', name:'يوسف خالد',       phone:'0104 444 4444', email:'youssef@example.com',committee:'life',    role:'قائد لجنة', joined:'2019-09-14', status:'نشط' },
-    { id:'E7-1026', name:'مريم سامي',       phone:'0105 555 5555', email:'mariam@example.com', committee:'academy', role:'قائد لجنة', joined:'2020-03-22', status:'نشط' },
-    { id:'E7-1031', name:'كريم منصور',      phone:'0106 666 6666', email:'karim@example.com',  committee:'media',   role:'قائد لجنة', joined:'2020-11-08', status:'نشط' },
-    { id:'E7-1049', name:'هبة مصطفى',       phone:'0107 777 7777', email:'heba@example.com',   committee:'convoys', role:'عضو فريق', joined:'2021-07-19', status:'نشط' },
-    { id:'E7-1055', name:'أحمد جمال',       phone:'0108 888 8888', email:'ahmed.g@example.com',committee:'convoys', role:'متطوع',    joined:'2022-04-02', status:'نشط' },
-    { id:'E7-1061', name:'دعاء علي',        phone:'0109 999 9999', email:'doaa@example.com',   committee:'aid',     role:'متطوع',    joined:'2022-10-30', status:'نشط' },
-    { id:'E7-1068', name:'زياد طارق',       phone:'0110 101 0101', email:'ziad@example.com',   committee:'media',   role:'متطوع',    joined:'2023-01-15', status:'نشط' },
-    { id:'E7-1073', name:'سلمى إبراهيم',    phone:'0111 121 2121', email:'salma@example.com',  committee:'life',    role:'متطوع',    joined:'2023-06-11', status:'نشط' },
-    { id:'E7-1079', name:'عمر شريف',        phone:'0112 131 3131', email:'omar@example.com',   committee:'academy', role:'متطوع',    joined:'2023-11-05', status:'نشط' },
-    { id:'E7-1084', name:'نورهان مجدي',     phone:'0113 141 4141', email:'nourhan@example.com',committee:'hr',      role:'عضو فريق', joined:'2024-02-17', status:'نشط' },
-    { id:'E7-1090', name:'حسام الدين عادل', phone:'0114 151 5151', email:'hossam@example.com', committee:'convoys', role:'متطوع',    joined:'2024-08-09', status:'نشط' },
-    { id:'E7-1096', name:'آية محمود',       phone:'0115 161 6161', email:'aya@example.com',    committee:'pr',      role:'متطوع',    joined:'2025-01-26', status:'نشط' },
-    { id:'E7-1102', name:'بلال أيمن',       phone:'0116 171 7171', email:'bilal@example.com',  committee:'aid',     role:'متطوع',    joined:'2025-05-04', status:'منقطع' }
+    { id:'E7-1042', code:'482913', name:'محمود عبدالرحمن', phone:'0100 000 0000', email:'demo@e7lam.app', committee:'convoys', role:'قائد لجنة', owner:true, joined:'2015-03-01', status:'نشط' },
+    { id:'E7-1001', code:'517304', name:'سارة حسن',        phone:'0101 111 1111', email:'sara@example.com',   committee:'hr',      role:'رئيس الفريق', joined:'2016-01-12', status:'نشط' },
+    { id:'E7-1007', code:'268451', name:'محمد فتحي',       phone:'0102 222 2222', email:'m.fathy@example.com',committee:'pr',      role:'نائب الرئيس', joined:'2016-05-20', status:'نشط' },
+    { id:'E7-1013', code:'730192', name:'ندى عمرو',        phone:'0103 333 3333', email:'nada@example.com',   committee:'aid',     role:'قائد لجنة', joined:'2018-02-03', status:'نشط' },
+    { id:'E7-1020', code:'845617', name:'يوسف خالد',       phone:'0104 444 4444', email:'youssef@example.com',committee:'life',    role:'قائد لجنة', joined:'2019-09-14', status:'نشط' },
+    { id:'E7-1026', code:'391205', name:'مريم سامي',       phone:'0105 555 5555', email:'mariam@example.com', committee:'academy', role:'قائد لجنة', joined:'2020-03-22', status:'نشط' },
+    { id:'E7-1031', code:'624078', name:'كريم منصور',      phone:'0106 666 6666', email:'karim@example.com',  committee:'media',   role:'قائد لجنة', joined:'2020-11-08', status:'نشط' },
+    { id:'E7-1049', code:'158463', name:'هبة مصطفى',       phone:'0107 777 7777', email:'heba@example.com',   committee:'convoys', role:'عضو فريق', joined:'2021-07-19', status:'نشط' },
+    { id:'E7-1055', code:'907321', name:'أحمد جمال',       phone:'0108 888 8888', email:'ahmed.g@example.com',committee:'convoys', role:'متطوع',    joined:'2022-04-02', status:'نشط' },
+    { id:'E7-1061', code:'336840', name:'دعاء علي',        phone:'0109 999 9999', email:'doaa@example.com',   committee:'aid',     role:'متطوع',    joined:'2022-10-30', status:'نشط' },
+    { id:'E7-1068', code:'471926', name:'زياد طارق',       phone:'0110 101 0101', email:'ziad@example.com',   committee:'media',   role:'متطوع',    joined:'2023-01-15', status:'نشط' },
+    { id:'E7-1073', code:'682514', name:'سلمى إبراهيم',    phone:'0111 121 2121', email:'salma@example.com',  committee:'life',    role:'متطوع',    joined:'2023-06-11', status:'نشط' },
+    { id:'E7-1079', code:'219637', name:'عمر شريف',        phone:'0112 131 3131', email:'omar@example.com',   committee:'academy', role:'متطوع',    joined:'2023-11-05', status:'نشط' },
+    { id:'E7-1084', code:'560183', name:'نورهان مجدي',     phone:'0113 141 4141', email:'nourhan@example.com',committee:'hr',      role:'عضو فريق', joined:'2024-02-17', status:'نشط' },
+    { id:'E7-1090', code:'793460', name:'حسام الدين عادل', phone:'0114 151 5151', email:'hossam@example.com', committee:'convoys', role:'متطوع',    joined:'2024-08-09', status:'نشط' },
+    { id:'E7-1096', code:'142859', name:'آية محمود',       phone:'0115 161 6161', email:'aya@example.com',    committee:'pr',      role:'متطوع',    joined:'2025-01-26', status:'نشط' },
+    { id:'E7-1102', code:'385072', name:'بلال أيمن',       phone:'0116 171 7171', email:'bilal@example.com',  committee:'aid',     role:'متطوع',    joined:'2025-05-04', status:'منقطع' }
   ],
   events: [
     { id:'EV-101', title:'قافلة قرية سنرو', type:'قافلة', committee:'convoys', date:'2026-12-18T06:30',
@@ -96,7 +96,7 @@ const E7_SEED = {
       committee:'hr', date:'2026-12-07T20:00', pinned:true, audience:'الكل' },
     { id:'AN-2', title:'قافلة الجمعة — التجمع ٦:٣٠ ص', body:'اللي مسجل في قافلة سنرو ياريت يكون في مركز شباب شبرا ٦:٣٠ ص بالظبط. هدوم مريحة وكاب، والفطار على الفريق.',
       committee:'convoys', date:'2026-12-08T21:30', pinned:false, audience:'الكل' },
-    { id:'AN-3', title:'شهادات نوفمبر جاهزة', body:'شهادات ساعات شهر نوفمبر اتنزلت على حسابك في التطبيق. تقدر تحملها PDF من صفحة "ساعاتي".',
+    { id:'AN-3', title:'شهادات نوفمبر جاهزة', body:'شهادات ساعات شهر نوفمبر اتنزلت على صفحتك. تقدر تحملها PDF من صفحة "ساعاتي".',
       committee:'hr', date:'2026-12-05T18:10', pinned:false, audience:'الكل' },
     { id:'AN-4', title:'تسليم بطاطين الشتاء', body:'بدأنا التوزيع في شبرا الخيمة. أي حد عنده حالات محتاجة بطاطين يبعت للجنة المساعدات بالتفاصيل.',
       committee:'aid', date:'2026-12-03T13:45', pinned:false, audience:'الكل' },
@@ -127,3 +127,12 @@ const E7_SEED = {
     { m:'ديسمبر',attended: 88,  events: 3 }
   ]
 };
+
+/* الشعار وسطر الحكمة وأبواب الدخول */
+const E7_SLOGAN = 'منقذ نجم البحر';
+const E7_AYAH = { text: '«المؤمن للمؤمن كالبنيان يشد بعضه بعضا»', ref: 'متفق عليه' };
+const E7_ENTRIES = [
+  { key:'volunteer', file:'volunteer.html', label:'متطوع', title:'دخول المتطوعين', icon:'heart' },
+  { key:'team', file:'team.html', label:'مسؤول', title:'دخول المسؤولين', icon:'users' },
+  { key:'board', file:'board.html', label:'إدارة', title:'دخول الإدارة', icon:'shield' }
+];
